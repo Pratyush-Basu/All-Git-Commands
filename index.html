@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complete Git Commands Reference</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #333333;
+            --card-bg: #f8f9fa;
+            --border-color: #e9ecef;
+            --accent-color: #007bff;
+            --hover-color: #0056b3;
+            --shadow: 0 2px 10px rgba(0,0,0,0.1);
+            --code-bg: #f1f3f4;
+            --code-color: #d73a49;
+            --header-bg: #f0f7ff;
+            --success-color: #28a745;
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a1a;
+            --text-color: #e0e0e0;
+            --card-bg: #2d2d2d;
+            --border-color: #404040;
+            --accent-color: #4dabf7;
+            --hover-color: #339af0;
+            --shadow: 0 2px 10px rgba(255,255,255,0.1);
+            --code-bg: #3a3a3a;
+            --code-color: #ff6b6b;
+            --header-bg: #1e2b3a;
+            --success-color: #3bd267;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+            padding: 20px;
+            background-color: var(--header-bg);
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: var(--accent-color);
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+
+        .theme-toggle {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 0 auto;
+        }
+
+        .theme-toggle:hover {
+            background: var(--hover-color);
+        }
+
+        .search-box {
+            width: 100%;
+            max-width: 500px;
+            margin: 0 auto 30px auto;
+            position: relative;
+        }
+
+        #searchInput {
+            width: 100%;
+            padding: 12px 20px;
+            font-size: 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 25px;
+            background: var(--card-bg);
+            color: var(--text-color);
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        #searchInput:focus {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(0,123,255,0.1);
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .category-btn {
+            background: var(--card-bg);
+            color: var(--text-color);
+            border: 2px solid var(--border-color);
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--accent-color);
+            color: white;
+            border-color: var(--accent-color);
+        }
+
+        .commands-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .command-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .command-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+        }
+
+        .command-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+        }
+
+        .command-name {
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--code-color);
+            background: var(--code-bg);
+            padding: 8px 12px;
+            border-radius: 6px;
+            word-break: break-all;
+            flex: 1;
+            margin-right: 10px;
+        }
+
+        .copy-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 13px;
+        }
+
+        .copy-btn:hover {
+            background: var(--hover-color);
+        }
+
+        .copy-btn.copied {
+            background: var(--success-color);
+        }
+
+        .command-description {
+            font-size: 14px;
+            color: var(--text-color);
+            opacity: 0.9;
+            line-height: 1.5;
+            margin-bottom: 10px;
+        }
+
+        .category-tag {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 12px;
+        }
+
+        .stats {
+            text-align: center;
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border-color);
+        }
+
+        .stats-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: var(--accent-color);
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            opacity: 0.6;
+            display: none;
+        }
+
+        .scroll-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            font-size: 20px;
+            cursor: pointer;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .scroll-to-top:hover {
+            background: var(--hover-color);
+            transform: translateY(-2px);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            padding: 20px;
+            border-top: 1px solid var(--border-color);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .commands-grid {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .command-card {
+                padding: 15px;
+            }
+
+            .command-header {
+                flex-direction: column;
+            }
+
+            .command-name {
+                margin-right: 0;
+                margin-bottom: 10px;
+                width: 100%;
+            }
+
+            .copy-btn {
+                align-self: flex-end;
+            }
+
+            .categories {
+                gap: 5px;
+            }
+
+            .category-btn {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .command-name {
+                font-size: 14px;
+            }
+            
+            .theme-toggle {
+                padding: 8px 12px;
+                font-size: 13px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Complete Git Commands Reference</h1>
+            <p class="subtitle">Comprehensive guide to all Git commands with descriptions</p>
+            <button class="theme-toggle" onclick="toggleTheme()">
+                <i class="fas fa-moon"></i> Dark Mode
+            </button>
+        </header>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="Search Git commands..." onkeyup="searchCommands()">
+        </div>
+
+        <div class="stats">
+            <div class="stats-number" id="commandCount">0</div>
+            <div>Total Git Commands</div>
+        </div>
+
+        <div class="categories">
+            <button class="category-btn active" onclick="filterCategory('all')">All</button>
+            <button class="category-btn" onclick="filterCategory('basic')">Basic</button>
+            <button class="category-btn" onclick="filterCategory('branching')">Branching</button>
+            <button class="category-btn" onclick="filterCategory('remote')">Remote</button>
+            <button class="category-btn" onclick="filterCategory('staging')">Staging</button>
+            <button class="category-btn" onclick="filterCategory('history')">History</button>
+            <button class="category-btn" onclick="filterCategory('advanced')">Advanced</button>
+            <button class="category-btn" onclick="filterCategory('config')">Config</button>
+            <button class="category-btn" onclick="filterCategory('stash')">Stash</button>
+            <button class="category-btn" onclick="filterCategory('tags')">Tags</button>
+        </div>
+
+        <div class="commands-grid" id="commandsGrid">
+            <!-- Commands will be populated by JavaScript -->
+        </div>
+
+        <div class="no-results" id="noResults">
+            <h3>No commands found</h3>
+            <p>Try adjusting your search terms or category filter.</p>
+        </div>
+
+        <footer>
+            <p>Git Command Reference | Created with ❤️ for developers</p>
+        </footer>
+    </div>
+
+    <script>
+        const gitCommands = [
+            // Basic Commands
+            { command: 'git init', description: 'Initialize a new Git repository in the current directory', category: 'basic' },
+            { command: 'git clone [url]', description: 'Clone a repository from a remote URL to your local machine', category: 'basic' },
+            { command: 'git add [file]', description: 'Add a specific file to the staging area', category: 'staging' },
+            { command: 'git add .', description: 'Add all changes in the current directory to the staging area', category: 'staging' },
+            { command: 'git add -A', description: 'Add all changes (including deletions) to the staging area', category: 'staging' },
+            { command: 'git commit -m "[message]"', description: 'Commit staged changes with a descriptive message', category: 'basic' },
+            { command: 'git commit -a -m "[message]"', description: 'Add all modified files and commit with a message', category: 'basic' },
+            { command: 'git status', description: 'Show the current status of the working directory and staging area', category: 'basic' },
+            { command: 'git diff', description: 'Show differences between working directory and staging area', category: 'basic' },
+            { command: 'git diff --staged', description: 'Show differences between staging area and last commit', category: 'basic' },
+            { command: 'git diff --cached', description: 'Show differences between staged changes and last commit', category: 'basic' },
+            
+            // History and Log Commands
+            { command: 'git log', description: 'Show commit history for the current branch', category: 'history' },
+            { command: 'git log --oneline', description: 'Show commit history in a compact one-line format', category: 'history' },
+            { command: 'git log --graph', description: 'Show commit history with ASCII art graph of branches', category: 'history' },
+            { command: 'git log --all', description: 'Show commit history for all branches', category: 'history' },
+            { command: 'git log -p', description: 'Show commit history with patch (diff) for each commit', category: 'history' },
+            { command: 'git log --stat', description: 'Show commit history with file statistics', category: 'history' },
+            { command: 'git log --author="[name]"', description: 'Show commits by a specific author', category: 'history' },
+            { command: 'git log --since="[date]"', description: 'Show commits since a specific date', category: 'history' },
+            { command: 'git log --until="[date]"', description: 'Show commits until a specific date', category: 'history' },
+            { command: 'git log --grep="[pattern]"', description: 'Search for commits with messages matching pattern', category: 'history' },
+            { command: 'git show [commit]', description: 'Show changes made in a specific commit', category: 'history' },
+            { command: 'git blame [file]', description: 'Show who last modified each line of a file', category: 'history' },
+            
+            // Branching Commands
+            { command: 'git branch', description: 'List all local branches', category: 'branching' },
+            { command: 'git branch -a', description: 'List all branches (local and remote)', category: 'branching' },
+            { command: 'git branch -r', description: 'List all remote branches', category: 'branching' },
+            { command: 'git branch [branch-name]', description: 'Create a new branch with the specified name', category: 'branching' },
+            { command: 'git branch -d [branch-name]', description: 'Delete a local branch (safe delete)', category: 'branching' },
+            { command: 'git branch -D [branch-name]', description: 'Force delete a local branch', category: 'branching' },
+            { command: 'git branch -m [old-name] [new-name]', description: 'Rename a branch', category: 'branching' },
+            { command: 'git checkout [branch-name]', description: 'Switch to an existing branch', category: 'branching' },
+            { command: 'git checkout -b [branch-name]', description: 'Create and switch to a new branch', category: 'branching' },
+            { command: 'git checkout [commit]', description: 'Switch to a specific commit (detached HEAD)', category: 'branching' },
+            { command: 'git switch [branch-name]', description: 'Switch to an existing branch (newer syntax)', category: 'branching' },
+            { command: 'git switch -c [branch-name]', description: 'Create and switch to a new branch (newer syntax)', category: 'branching' },
+            { command: 'git merge [branch-name]', description: 'Merge specified branch into current branch', category: 'branching' },
+            { command: 'git merge --no-ff [branch-name]', description: 'Merge with a merge commit even if fast-forward is possible', category: 'branching' },
+            { command: 'git merge --squash [branch-name]', description: 'Squash all commits from branch into a single commit', category: 'branching' },
+            
+            // Remote Repository Commands
+            { command: 'git remote', description: 'List all configured remote repositories', category: 'remote' },
+            { command: 'git remote -v', description: 'List all remotes with their URLs', category: 'remote' },
+            { command: 'git remote add [name] [url]', description: 'Add a new remote repository', category: 'remote' },
+            { command: 'git remote remove [name]', description: 'Remove a remote repository', category: 'remote' },
+            { command: 'git remote rename [old] [new]', description: 'Rename a remote repository', category: 'remote' },
+            { command: 'git remote set-url [name] [url]', description: 'Change the URL of a remote repository', category: 'remote' },
+            { command: 'git fetch', description: 'Download objects and refs from remote repository', category: 'remote' },
+            { command: 'git fetch [remote]', description: 'Fetch from a specific remote repository', category: 'remote' },
+            { command: 'git fetch --all', description: 'Fetch from all remote repositories', category: 'remote' },
+            { command: 'git pull', description: 'Fetch and merge changes from remote repository', category: 'remote' },
+            { command: 'git pull --rebase', description: 'Fetch and rebase local commits on top of remote changes', category: 'remote' },
+            { command: 'git push', description: 'Push commits to the remote repository', category: 'remote' },
+            { command: 'git push [remote] [branch]', description: 'Push specific branch to specific remote', category: 'remote' },
+            { command: 'git push -u [remote] [branch]', description: 'Push and set upstream tracking for branch', category: 'remote' },
+            { command: 'git push --force', description: 'Force push changes (use with caution)', category: 'remote' },
+            { command: 'git push --force-with-lease', description: 'Safer force push that checks for remote changes', category: 'remote' },
+            
+            // Stash Commands
+            { command: 'git stash', description: 'Temporarily save changes in a dirty working directory', category: 'stash' },
+            { command: 'git stash save "[message]"', description: 'Stash changes with a custom message', category: 'stash' },
+            { command: 'git stash list', description: 'List all stashes', category: 'stash' },
+            { command: 'git stash show', description: 'Show changes in the most recent stash', category: 'stash' },
+            { command: 'git stash show [stash@{n}]', description: 'Show changes in a specific stash', category: 'stash' },
+            { command: 'git stash apply', description: 'Apply the most recent stash without removing it', category: 'stash' },
+            { command: 'git stash apply [stash@{n}]', description: 'Apply a specific stash without removing it', category: 'stash' },
+            { command: 'git stash pop', description: 'Apply the most recent stash and remove it from stash list', category: 'stash' },
+            { command: 'git stash pop [stash@{n}]', description: 'Apply and remove a specific stash', category: 'stash' },
+            { command: 'git stash drop', description: 'Delete the most recent stash', category: 'stash' },
+            { command: 'git stash drop [stash@{n}]', description: 'Delete a specific stash', category: 'stash' },
+            { command: 'git stash clear', description: 'Delete all stashes', category: 'stash' },
+            { command: 'git stash branch [branch-name]', description: 'Create a new branch from a stash and apply it', category: 'stash' },
+            
+            // Configuration Commands
+            { command: 'git config --global user.name "[name]"', description: 'Set the global username for Git', category: 'config' },
+            { command: 'git config --global user.email "[email]"', description: 'Set the global email address for Git', category: 'config' },
+            { command: 'git config --list', description: 'List all Git configuration settings', category: 'config' },
+            { command: 'git config [key]', description: 'Get the value of a specific configuration key', category: 'config' },
+            { command: 'git config [key] [value]', description: 'Set the value of a specific configuration key', category: 'config' },
+            { command: 'git config --global --unset [key]', description: 'Remove a global configuration setting', category: 'config' },
+            { command: 'git config --global init.defaultBranch [name]', description: 'Set the default branch name for new repositories', category: 'config' },
+            { command: 'git config --global core.editor "[editor]"', description: 'Set the default text editor for Git', category: 'config' },
+            { command: 'git config --global core.autocrlf true', description: 'Auto-convert line endings on Windows', category: 'config' },
+            { command: 'git config --global alias.[alias] [command]', description: 'Create a custom Git command alias', category: 'config' },
+            
+            // Tag Commands
+            { command: 'git tag', description: 'List all tags in the repository', category: 'tags' },
+            { command: 'git tag [tag-name]', description: 'Create a lightweight tag at current commit', category: 'tags' },
+            { command: 'git tag [tag-name] [commit]', description: 'Create a lightweight tag at specific commit', category: 'tags' },
+            { command: 'git tag -a [tag-name] -m "[message]"', description: 'Create an annotated tag with a message', category: 'tags' },
+            { command: 'git tag -d [tag-name]', description: 'Delete a local tag', category: 'tags' },
+            { command: 'git push [remote] [tag-name]', description: 'Push a specific tag to remote repository', category: 'tags' },
+            { command: 'git push [remote] --tags', description: 'Push all tags to remote repository', category: 'tags' },
+            { command: 'git push [remote] --delete [tag-name]', description: 'Delete a tag from remote repository', category: 'tags' },
+            { command: 'git show [tag-name]', description: 'Show information about a specific tag', category: 'tags' },
+            { command: 'git tag -l "[pattern]"', description: 'List tags matching a pattern', category: 'tags' },
+            
+            // Advanced Commands
+            { command: 'git rebase [branch]', description: 'Reapply commits on top of another base tip', category: 'advanced' },
+            { command: 'git rebase -i [commit]', description: 'Interactive rebase to edit, squash, or reorder commits', category: 'advanced' },
+            { command: 'git rebase --continue', description: 'Continue rebase after resolving conflicts', category: 'advanced' },
+            { command: 'git rebase --abort', description: 'Abort the current rebase operation', category: 'advanced' },
+            { command: 'git rebase --skip', description: 'Skip current commit during rebase', category: 'advanced' },
+            { command: 'git cherry-pick [commit]', description: 'Apply changes from a specific commit to current branch', category: 'advanced' },
+            { command: 'git cherry-pick -n [commit]', description: 'Cherry-pick without committing', category: 'advanced' },
+            { command: 'git reset --soft [commit]', description: 'Reset HEAD to commit, keep changes in staging area', category: 'advanced' },
+            { command: 'git reset --mixed [commit]', description: 'Reset HEAD to commit, unstage changes but keep in working directory', category: 'advanced' },
+            { command: 'git reset --hard [commit]', description: 'Reset HEAD to commit, discard all changes', category: 'advanced' },
+            { command: 'git reset HEAD [file]', description: 'Unstage a specific file', category: 'staging' },
+            { command: 'git revert [commit]', description: 'Create a new commit that undoes changes from a specific commit', category: 'advanced' },
+            { command: 'git reflog', description: 'Show a log of all references updates', category: 'advanced' },
+            { command: 'git bisect start', description: 'Start binary search to find the commit that introduced a bug', category: 'advanced' },
+            { command: 'git bisect good [commit]', description: 'Mark a commit as good during bisect', category: 'advanced' },
+            { command: 'git bisect bad [commit]', description: 'Mark a commit as bad during bisect', category: 'advanced' },
+            { command: 'git bisect reset', description: 'End bisect session and return to original HEAD', category: 'advanced' },
+            { command: 'git clean -f', description: 'Remove untracked files from working directory', category: 'advanced' },
+            { command: 'git clean -fd', description: 'Remove untracked files and directories', category: 'advanced' },
+            { command: 'git clean -n', description: 'Show what files would be removed (dry run)', category: 'advanced' },
+            { command: 'git archive --format=zip HEAD', description: 'Create a zip archive of the current HEAD', category: 'advanced' },
+            { command: 'git shortlog', description: 'Summarize git log output grouped by author', category: 'history' },
+            { command: 'git shortlog -sn', description: 'Show commit count by author, sorted numerically', category: 'history' },
+            
+            // Additional Staging Commands
+            { command: 'git add -p', description: 'Interactively stage chunks of changes', category: 'staging' },
+            { command: 'git add -u', description: 'Add all modified and deleted files to staging area', category: 'staging' },
+            { command: 'git rm [file]', description: 'Remove file from working directory and staging area', category: 'staging' },
+            { command: 'git rm --cached [file]', description: 'Remove file from staging area but keep in working directory', category: 'staging' },
+            { command: 'git mv [old-name] [new-name]', description: 'Rename a file and stage the change', category: 'staging' },
+            
+            // More Advanced Commands
+            { command: 'git worktree add [path] [branch]', description: 'Create a new working tree at specified path', category: 'advanced' },
+            { command: 'git worktree list', description: 'List all working trees', category: 'advanced' },
+            { command: 'git worktree remove [path]', description: 'Remove a working tree', category: 'advanced' },
+            { command: 'git submodule add [url] [path]', description: 'Add a submodule to the repository', category: 'advanced' },
+            { command: 'git submodule init', description: 'Initialize submodules in the repository', category: 'advanced' },
+            { command: 'git submodule update', description: 'Update submodules to their committed state', category: 'advanced' },
+            { command: 'git submodule update --remote', description: 'Update submodules to latest commit on their default branch', category: 'advanced' },
+            { command: 'git grep "[pattern]"', description: 'Search for text patterns in tracked files', category: 'advanced' },
+            { command: 'git grep -n "[pattern]"', description: 'Search with line numbers', category: 'advanced' },
+            { command: 'git notes add -m "[note]"', description: 'Add a note to a commit', category: 'advanced' },
+            { command: 'git notes show [commit]', description: 'Show notes for a specific commit', category: 'advanced' },
+            { command: 'git fsck', description: 'Verify connectivity and validity of objects in database', category: 'advanced' },
+            { command: 'git gc', description: 'Clean up unnecessary files and optimize local repository', category: 'advanced' },
+            { command: 'git prune', description: 'Remove objects that are no longer referenced', category: 'advanced' },
+            
+            // Patch Commands
+            { command: 'git format-patch [commit]', description: 'Generate patch files for commits', category: 'advanced' },
+            { command: 'git apply [patch-file]', description: 'Apply a patch file to the working directory', category: 'advanced' },
+            { command: 'git am [patch-file]', description: 'Apply patches from a mailbox format', category: 'advanced' },
+            
+            // Help and Information Commands
+            { command: 'git help [command]', description: 'Show help information for a specific Git command', category: 'basic' },
+            { command: 'git version', description: 'Show the current Git version', category: 'basic' },
+            { command: 'git --version', description: 'Show the current Git version (alternative syntax)', category: 'basic' }
+        ];
+
+        let filteredCommands = [...gitCommands];
+        let currentFilter = 'all';
+
+        function renderCommands(commands) {
+            const grid = document.getElementById('commandsGrid');
+            const noResults = document.getElementById('noResults');
+            
+            if (commands.length === 0) {
+                grid.style.display = 'none';
+                noResults.style.display = 'block';
+            } else {
+                grid.style.display = 'grid';
+                noResults.style.display = 'none';
+            }
+            
+            grid.innerHTML = commands.map(cmd => `
+                <div class="command-card" data-category="${cmd.category}">
+                    <div class="command-header">
+                        <div class="command-name">${cmd.command}</div>
+                        <button class="copy-btn" onclick="copyCommand('${cmd.command.replace(/'/g, "\\'")}', this)">
+                            <i class="far fa-copy"></i> Copy
+                        </button>
+                    </div>
+                    <div class="command-description">${cmd.description}</div>
+                    <span class="category-tag">${cmd.category}</span>
+                </div>
+            `).join('');
+            
+            document.getElementById('commandCount').textContent = commands.length;
+        }
+
+        function copyCommand(commandText, button) {
+            navigator.clipboard.writeText(commandText).then(() => {
+                // Visual feedback
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = commandText;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                // Visual feedback for fallback
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                button.classList.add('copied');
+                
+                setTimeout(() => {
+                    button.innerHTML = originalText;
+                    button.classList.remove('copied');
+                }, 2000);
+            });
+        }
+
+        function searchCommands() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = gitCommands.filter(cmd => 
+                cmd.command.toLowerCase().includes(searchTerm) || 
+                cmd.description.toLowerCase().includes(searchTerm)
+            );
+            
+            if (currentFilter !== 'all') {
+                filtered = filtered.filter(cmd => cmd.category === currentFilter);
+            }
+            
+            filteredCommands = filtered;
+            renderCommands(filteredCommands);
+        }
+
+        function filterCategory(category) {
+            currentFilter = category;
+            
+            // Update active button
+            document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            let filtered = gitCommands;
+            
+            if (category !== 'all') {
+                filtered = gitCommands.filter(cmd => cmd.category === category);
+            }
+            
+            if (searchTerm) {
+                filtered = filtered.filter(cmd => 
+                    cmd.command.toLowerCase().includes(searchTerm) || 
+                    cmd.description.toLowerCase().includes(searchTerm)
+                );
+            }
+            
+            filteredCommands = filtered;
+            renderCommands(filteredCommands);
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const button = document.querySelector('.theme-toggle');
+            const icon = button.querySelector('i');
+            
+            if (body.hasAttribute('data-theme')) {
+                body.removeAttribute('data-theme');
+                button.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                button.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            // Apply saved theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                document.querySelector('.theme-toggle').innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+            }
+            
+            // Render all commands initially
+            renderCommands(gitCommands);
+            
+            // Add keyboard shortcut for search
+            document.getElementById('searchInput').addEventListener('keydown', function(e) {
+                if (e.key === 'Escape') {
+                    this.value = '';
+                    searchCommands();
+                }
+            });
+            
+            // Add keyboard shortcut to focus search (Ctrl+K or Cmd+K)
+            document.addEventListener('keydown', function(e) {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+                    e.preventDefault();
+                    document.getElementById('searchInput').focus();
+                }
+            });
+        });
+
+        // Add smooth scroll to top functionality
+        let lastScrollTop = 0;
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 200) {
+                // Scrolling down
+                if (!document.querySelector('.scroll-to-top')) {
+                    const scrollBtn = document.createElement('button');
+                    scrollBtn.className = 'scroll-to-top';
+                    scrollBtn.innerHTML = '↑';
+                    scrollBtn.onclick = () => window.scrollTo({ top: 0, behavior: 'smooth' });
+                    document.body.appendChild(scrollBtn);
+                }
+            } else if (scrollTop < 200) {
+                const scrollBtn = document.querySelector('.scroll-to-top');
+                if (scrollBtn) {
+                    scrollBtn.remove();
+                }
+            }
+            lastScrollTop = scrollTop;
+        });
+    </script>
+</body>
+</html>
